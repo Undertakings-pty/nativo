@@ -27,6 +27,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
   },
   {
+    path: 'acceder',
+    title: 'Acceder — Nativo',
+    loadComponent: () => import('./pages/login/login').then((m) => m.Login),
+  },
+  {
     path: 'checkout',
     title: 'Finalizar compra — Nativo',
     loadComponent: () => import('./pages/checkout/checkout').then((m) => m.Checkout),

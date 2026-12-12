@@ -27,7 +27,7 @@ import { RouterLink } from '@angular/router';
         <div>
           <h2>Atención</h2>
           <p>Lunes a viernes, 9:00 a 18:00</p>
-          <a href="mailto:hola@nativo.mx">hola&#64;nativo.mx</a>
+          <a href="mailto:hola@nativo.com.pa">hola&#64;nativo.com.pa</a>
         </div>
       </div>
       <div class="container legal">

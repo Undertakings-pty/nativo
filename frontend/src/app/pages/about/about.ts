@@ -36,7 +36,7 @@ import { ProductVisual } from '../../shared/product-visual';
           <p>Publicamos la lista entera de ingredientes de cada producto, en la tienda y en el envase.</p>
         </div>
         <div>
-          <h3>Formulado en México</h3>
+          <h3>Hecho en Panamá</h3>
           <p>Trabajamos con un laboratorio local certificado y lotes pequeños, para que el producto llegue fresco.</p>
         </div>
         <div>

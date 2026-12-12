@@ -1,6 +1,6 @@
 /** Orders at or above this subtotal ship free. */
-export const FREE_SHIPPING_FROM = 999;
-export const SHIPPING_FLAT_RATE = 99;
+export const FREE_SHIPPING_FROM = 50;
+export const SHIPPING_FLAT_RATE = 5;
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 

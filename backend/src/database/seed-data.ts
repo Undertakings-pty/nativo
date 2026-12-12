@@ -57,7 +57,7 @@ export const seedProducts: SeedProduct[] = [
     tagline: 'Tratamiento anticaída con cafeína y biotina',
     description:
       'Fórmula diseñada para cabello que se debilita y se adelgaza. La cafeína y la niacinamida estimulan el cuero cabelludo mientras la biotina y el extracto de saw palmetto fortalecen la fibra desde la raíz. Limpia sin resecar y deja una sensación fresca que dura todo el día.',
-    price: 389,
+    price: 24.9,
     compareAtPrice: null,
     sizeLabel: '250 ml',
     visual: 'bottle-moss',
@@ -82,7 +82,7 @@ export const seedProducts: SeedProduct[] = [
     tagline: 'Limpieza equilibrada para todos los días',
     description:
       'Un shampoo honesto: limpia el exceso de grasa y los residuos de producto sin quitarle al cabello su hidratación natural. Notas de cedro y bergamota, espuma suave y un pH balanceado para el cuero cabelludo.',
-    price: 249,
+    price: 14.9,
     compareAtPrice: null,
     sizeLabel: '350 ml',
     visual: 'bottle-bone',
@@ -107,7 +107,7 @@ export const seedProducts: SeedProduct[] = [
     tagline: 'Fijación media, acabado natural',
     description:
       'Textura flexible que se trabaja con los dedos y se puede re-peinar durante el día. Acabado mate, sin brillo ni sensación pegajosa. Se retira fácilmente con agua.',
-    price: 229,
+    price: 12.9,
     compareAtPrice: null,
     sizeLabel: '85 g',
     visual: 'tin',
@@ -120,7 +120,7 @@ export const seedProducts: SeedProduct[] = [
     ingredients:
       'Agua, cera de abeja, caolín, glicerina, lanolina, alcohol cetearílico, aceite de jojoba, fragancia.',
     howToUse:
-      'Calienta una porción del tamaño de un chícharo entre las manos y distribúyela sobre el cabello seco o ligeramente húmedo. Peina con los dedos.',
+      'Calienta una porción del tamaño de una arveja entre las manos y distribúyela sobre el cabello seco o ligeramente húmedo. Peina con los dedos.',
     stock: 150,
     featured: true,
     category: 'cabello',
@@ -132,8 +132,8 @@ export const seedProducts: SeedProduct[] = [
     tagline: 'Aceite, bálsamo, peine y tijeras',
     description:
       'Todo lo necesario para una barba suave y definida. El aceite hidrata la piel de debajo, el bálsamo controla el volumen, el peine de madera desenreda sin estática y las tijeras de acero te permiten perfilar en casa.',
-    price: 749,
-    compareAtPrice: 890,
+    price: 39.9,
+    compareAtPrice: 47.9,
     sizeLabel: '4 piezas',
     visual: 'beard-kit',
     highlights: [
@@ -157,8 +157,8 @@ export const seedProducts: SeedProduct[] = [
     tagline: 'La rutina completa en un neceser',
     description:
       'Gel de baño, crema facial, desodorante y shampoo diario en tamaño completo, dentro de un neceser de lona encerada que resiste agua y viajes. Ideal para empezar una rutina o para regalar.',
-    price: 899,
-    compareAtPrice: 1049,
+    price: 49.9,
+    compareAtPrice: 59.9,
     sizeLabel: '5 piezas',
     visual: 'kit-box',
     highlights: [

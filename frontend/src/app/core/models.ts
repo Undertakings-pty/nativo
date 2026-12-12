@@ -55,5 +55,5 @@ export interface Order {
 }
 
 /** Keep in sync with backend/src/orders/pricing.ts */
-export const FREE_SHIPPING_FROM = 999;
-export const SHIPPING_FLAT_RATE = 99;
+export const FREE_SHIPPING_FROM = 50;
+export const SHIPPING_FLAT_RATE = 5;
