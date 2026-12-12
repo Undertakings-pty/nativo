@@ -1,0 +1,124 @@
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <h1>Cuidado sin rodeos.</h1>
+      <p>
+        Shampoo anticaída, shampoo diario, cera y kits para barba y aseo. Fórmulas claras, ingredientes
+        que puedes leer y precios sin letra chica.
+      </p>
+      <div class="actions">
+        <a routerLink="/productos" class="btn btn-light">Ver productos</a>
+        <a routerLink="/productos/shampoo-raiz-fuerte" class="hero-link">Conoce el tratamiento anticaída</a>
+      </div>
+    </div>
+
+    <div class="shelf" aria-hidden="true">
+      <div class="shelf-items">
+        @for (item of shelf; track item.visual; let i = $index) {
+          <app-product-visual [visual]="item.visual" [style.--i]="i" />
+        }
+      </div>
+      <div class="plank"></div>
+    </div>
+  </div>
+</section>
+
+<section class="service container" aria-label="Condiciones de compra">
+  <div>
+    <h2>Envío gratis desde {{ freeShippingFrom | money }}</h2>
+    <p>Debajo de ese monto, el envío cuesta $99 a todo el país. Entrega en 2 a 5 días hábiles.</p>
+  </div>
+  <div>
+    <h2>Sin parabenos ni sulfatos agresivos</h2>
+    <p>Cada etiqueta lista todos los ingredientes. Nada se prueba en animales.</p>
+  </div>
+  <div>
+    <h2>30 días para devolver</h2>
+    <p>Si un producto no te funciona, escríbenos y te devolvemos tu dinero.</p>
+  </div>
+</section>
+
+<section class="spotlight">
+  <div class="container spotlight-inner">
+    <div class="spotlight-visual">
+      <app-product-visual visual="bottle-moss" name="Shampoo Raíz Fuerte" />
+    </div>
+    <div class="spotlight-copy">
+      <h2>Raíz Fuerte, para el cabello que se está debilitando</h2>
+      <p class="lede">
+        Cafeína y niacinamida para estimular el cuero cabelludo, biotina y saw palmetto para fortalecer la
+        fibra. Úsalo a diario durante al menos ocho semanas: es lo que tarda el cabello nuevo en notarse.
+      </p>
+      <dl class="figures">
+        <div><dt>Cafeína</dt><dd>1 %</dd></div>
+        <div><dt>Niacinamida</dt><dd>2 %</dd></div>
+        <div><dt>Uso recomendado</dt><dd>8 sem.</dd></div>
+      </dl>
+      <div class="actions">
+        @if (hero(); as p) {
+          <button type="button" class="btn btn-primary" (click)="cart.add(p)" [disabled]="p.stock === 0">
+            Agregar al carrito, {{ p.price | money }}
+          </button>
+        }
+        <a routerLink="/productos/shampoo-raiz-fuerte" class="btn btn-outline">Ver ingredientes</a>
+      </div>
+      <p class="small note">
+        No es un medicamento. Si la caída es repentina o en zonas, consulta a un dermatólogo.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="catalog container" aria-labelledby="catalog-title">
+  <div class="section-head">
+    <h2 id="catalog-title">Todo el catálogo</h2>
+    <a routerLink="/productos" class="see-all">Ver por categoría</a>
+  </div>
+  <app-catalog-state
+    [loading]="store.products.isLoading() && products().length === 0"
+    [failed]="!!store.products.error()"
+    (retry)="store.products.reload()"
+  />
+  <div class="grid">
+    @for (p of products(); track p.id) {
+      <app-product-card [product]="p" />
+    }
+  </div>
+</section>
+
+<section class="routine">
+  <div class="container">
+    <h2>Una rutina en tres pasos</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-n" aria-hidden="true">1</span>
+        <h3>Lava</h3>
+        <p>Shampoo Diario o Raíz Fuerte, masajeando el cuero cabelludo dos minutos.</p>
+      </li>
+      <li>
+        <span class="step-n" aria-hidden="true">2</span>
+        <h3>Hidrata</h3>
+        <p>Tres o cuatro gotas de aceite en la barba, todavía húmeda, hasta llegar a la piel.</p>
+      </li>
+      <li>
+        <span class="step-n" aria-hidden="true">3</span>
+        <h3>Peina</h3>
+        <p>Cera Mate del tamaño de un chícharo, calentada entre las manos, sobre el cabello seco.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="kits container" aria-labelledby="kits-title">
+  <div class="kits-copy">
+    <h2 id="kits-title">Para empezar, o para regalar</h2>
+    <p class="lede">
+      Los kits reúnen productos de tamaño completo y cuestan menos que comprarlos por separado.
+    </p>
+  </div>
+  <div class="kits-grid">
+    @for (p of kits(); track p.id) {
+      <app-product-card [product]="p" />
+    }
+  </div>
+</section>

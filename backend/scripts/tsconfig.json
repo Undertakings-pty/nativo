@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "noEmit": true, "allowImportingTsExtensions": true, "incremental": false },
+  "include": ["./*.ts", "../src/database/seed-data.ts"],
+  "exclude": []
+}
