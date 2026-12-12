@@ -24,8 +24,13 @@
   <div class="form-wrap">
     @if (sent()) {
       <div class="sent" role="status">
-        <h2>Mensaje enviado</h2>
-        <p>Gracias por escribirnos. Te responderemos al correo que dejaste.</p>
+        @if (demo) {
+          <h2>Mensaje de prueba</h2>
+          <p>Esta es una demostración: el mensaje no se envió. Escríbenos a hola&#64;nativo.mx.</p>
+        } @else {
+          <h2>Mensaje enviado</h2>
+          <p>Gracias por escribirnos. Te responderemos al correo que dejaste.</p>
+        }
         <button type="button" class="btn btn-outline" (click)="writeAnother()">Escribir otro mensaje</button>
       </div>
     } @else {

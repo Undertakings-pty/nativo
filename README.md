@@ -33,7 +33,7 @@ desde la base de datos y descuenta stock dentro de una transacción.
 | Kit de Aseo Personal | Kits | $899 |
 
 Se editan en `backend/src/database/seed-data.ts`; `npm run db:seed-sql` (en `backend/`) regenera
-`database/02-seed.sql`.
+`database/02-seed.sql` y el catálogo de la demo (`frontend/public/demo/`).
 
 ## Desarrollo local
 
@@ -69,6 +69,14 @@ Con un SQL Server propio, ejecuta `database/01-schema.sql` y `database/02-seed.s
 | POST | `/api/contact` | Guarda un mensaje de contacto |
 | POST | `/api/orders` | Crea un pedido (`409` si no hay stock) |
 | GET | `/api/orders/:code` | Consulta un pedido |
+
+## Demo en GitHub Pages
+
+`.github/workflows/pages.yml` publica en https://undertakings-pty.github.io/nativo/ una versión de
+demostración del frontend (`npm run build:pages`). Pages solo sirve archivos estáticos, así que esa versión
+lee el catálogo de `frontend/public/demo/*.json` y no guarda pedidos ni mensajes; lo indica con una franja
+arriba de la página. Para activarla: Settings > Pages > Source: **GitHub Actions**. Se publica en cada push a
+`main` o a mano desde la pestaña Actions.
 
 ## Pruebas
 

@@ -2,8 +2,13 @@
   <section class="container done" role="status">
     <h1>Pedido recibido</h1>
     <p class="lede">
-      Gracias, {{ o.customerName }}. Tu número de pedido es <strong>{{ o.code }}</strong>. Te escribiremos
-      al correo que dejaste para coordinar el pago y el envío.
+      @if (o.status === 'demo') {
+        Gracias, {{ o.customerName }}. Esta es una demostración: el pedido <strong>{{ o.code }}</strong> no se
+        registró ni se cobrará.
+      } @else {
+        Gracias, {{ o.customerName }}. Tu número de pedido es <strong>{{ o.code }}</strong>. Te escribiremos
+        al correo que dejaste para coordinar el pago y el envío.
+      }
     </p>
     <ul class="summary-lines">
       @for (item of o.items; track item.productId) {

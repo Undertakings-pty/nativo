@@ -34,9 +34,26 @@ export class ProductDetail {
   private readonly store = inject(ProductsStore);
   private readonly title = inject(Title);
 
-  protected readonly product = httpResource<Product>(
-    () => `${environment.apiUrl}/products/${encodeURIComponent(this.slug())}`,
+
+  private readonly fetched = httpResource<Product>(() =>
+    environment.demo
+      ? undefined
+      : `${environment.apiUrl}/products/${encodeURIComponent(this.slug())}`,
   );
+  /** The demo build has no API: the product comes from the shared catalogue. */
+  protected readonly product = environment.demo
+    ? {
+        value: computed(() => this.store.products.value().find((p) => p.slug === this.slug())),
+        error: computed(() =>
+          !this.store.products.isLoading() &&
+          !this.store.products.error() &&
+          !this.store.products.value().some((p) => p.slug === this.slug())
+            ? { status: 404 }
+            : this.store.products.error(),
+        ),
+        reload: () => this.store.products.reload(),
+      }
+    : this.fetched;
   protected readonly quantity = signal(1);
   protected readonly added = signal(false);
   protected readonly tab = signal<Tab>('descripcion');

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { environment } from '../../../environments/environment';
 import { ApiService, errorMessage } from '../../core/api.service';
 
 @Component({
@@ -11,6 +12,7 @@ import { ApiService, errorMessage } from '../../core/api.service';
 })
 export class Contact {
   private readonly api = inject(ApiService);
+  protected readonly demo = environment.demo;
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     name: ['', [Validators.required, Validators.maxLength(120)]],
