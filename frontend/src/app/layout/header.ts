@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
+import { AccountService } from '../core/account.service';
 import { CartService } from '../core/cart.service';
 
 @Component({
@@ -50,7 +51,17 @@ import { CartService } from '../core/cart.service';
           </span>
         </button>
 
-        <a routerLink="/acceder" class="login" routerLinkActive="active">Acceder</a>
+        @if (account.account()) {
+          <a routerLink="/registro" class="login" routerLinkActive="active" [attr.aria-label]="'Tu cuenta, ' + account.firstName()">
+            <svg class="user-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.9" />
+              <path d="M4.5 20c1.2-3.6 4.1-5.4 7.5-5.4s6.3 1.8 7.5 5.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+            <span class="login-name">{{ account.firstName() }}</span>
+          </a>
+        } @else {
+          <a routerLink="/registro" class="login" routerLinkActive="active">Regístrate</a>
+        }
       </div>
     </header>
   `,
@@ -143,6 +154,20 @@ import { CartService } from '../core/cart.service';
         border-color: var(--pino-hondo);
         background: var(--pino-hondo);
       }
+    }
+    .login {
+      gap: 0.45rem;
+    }
+    .user-icon {
+      width: 20px;
+      height: 20px;
+      flex: none;
+    }
+    .login-name {
+      max-width: 10ch;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .count {
       display: inline-grid;
@@ -244,11 +269,18 @@ import { CartService } from '../core/cart.service';
         padding: 0 0.8rem;
         font-size: 0.95rem;
       }
+      .user-icon {
+        display: none;
+      }
+      .login-name {
+        max-width: 7ch;
+      }
     }
   `,
 })
 export class Header {
   protected readonly cart = inject(CartService);
+  protected readonly account = inject(AccountService);
   protected readonly menuOpen = signal(false);
   protected readonly bumping = signal(false);
 

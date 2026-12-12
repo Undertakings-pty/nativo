@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { CategoriesModule } from './categories/categories.module.js';
 import { ContactModule } from './contact/contact.module.js';
+import { CustomersModule } from './customers/customers.module.js';
 import { SeedService } from './database/seed.service.js';
 import { OrdersModule } from './orders/orders.module.js';
 import { ProductsModule } from './products/products.module.js';
@@ -33,6 +34,7 @@ import { ProductsModule } from './products/products.module.js';
     ProductsModule,
     ContactModule,
     OrdersModule,
+    CustomersModule,
   ],
   providers: [SeedService],
 })

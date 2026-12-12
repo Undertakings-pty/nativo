@@ -27,10 +27,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
   },
   {
-    path: 'acceder',
-    title: 'Acceder — Nativo',
-    loadComponent: () => import('./pages/login/login').then((m) => m.Login),
+    path: 'registro',
+    title: 'Regístrate — Nativo',
+    loadComponent: () => import('./pages/register/register').then((m) => m.Register),
   },
+  { path: 'acceder', redirectTo: 'registro' },
   {
     path: 'checkout',
     title: 'Finalizar compra — Nativo',

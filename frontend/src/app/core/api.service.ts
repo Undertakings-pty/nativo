@@ -22,6 +22,15 @@ export class ApiService {
     return this.http.post<{ id: number }>(`${this.base}/contact`, message);
   }
 
+  registerCustomer(data: {
+    name: string;
+    email: string;
+    birthDate: string;
+    phone: string;
+  }): Observable<{ id: number; name: string; email: string }> {
+    return this.http.post<{ id: number; name: string; email: string }>(`${this.base}/customers`, data);
+  }
+
   createOrder(order: OrderRequest): Observable<Order> {
     if (environment.demo) return this.demoOrder(order);
     return this.http.post<Order>(`${this.base}/orders`, order);
