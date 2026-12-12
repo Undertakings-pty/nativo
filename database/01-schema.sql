@@ -78,3 +78,14 @@ CREATE TABLE dbo.order_items (
     quantity    INT NOT NULL CONSTRAINT CK_order_items_quantity CHECK (quantity > 0)
 );
 GO
+
+IF OBJECT_ID(N'dbo.customers', N'U') IS NULL
+CREATE TABLE dbo.customers (
+    id        INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_customers PRIMARY KEY,
+    name      NVARCHAR(120) NOT NULL,
+    email     NVARCHAR(200) NOT NULL CONSTRAINT UQ_customers_email UNIQUE,
+    birthDate DATE NOT NULL,
+    phone     NVARCHAR(40) NOT NULL,
+    createdAt DATETIME2 NOT NULL CONSTRAINT DF_customers_createdAt DEFAULT SYSUTCDATETIME()
+);
+GO

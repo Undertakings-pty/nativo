@@ -1,0 +1,80 @@
+<section class="container page">
+  @if (account.account(); as a) {
+    <div class="welcome" role="status">
+      <h1>Hola, {{ account.firstName() }}</h1>
+      <p class="lede">
+        Ya tienes tu cuenta Nativo. Te escribiremos a <strong>{{ a.email }}</strong> con lanzamientos,
+        ofertas y tips de cuidado personal.
+      </p>
+      <div class="actions">
+        <a routerLink="/productos" class="btn btn-primary">Ver productos</a>
+        <button type="button" class="btn btn-outline" (click)="account.signOut()">Cerrar sesión</button>
+      </div>
+    </div>
+  } @else {
+    <h1>Regístrate</h1>
+    <p class="lede">Con tu cuenta Nativo podrás acceder a:</p>
+
+    <ul class="benefits">
+      <li>
+        <h2>Lanzamiento de productos</h2>
+        <p>Conoce y prueba los productos nuevos antes que nadie.</p>
+      </li>
+      <li>
+        <h2>Ofertas</h2>
+        <p>Descuentos y promociones solo para clientes registrados.</p>
+      </li>
+      <li>
+        <h2>Tips de cuidado personal</h2>
+        <p>Rutinas y consejos para el cabello, la barba y la piel.</p>
+      </li>
+    </ul>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="r-name">Nombre completo</label>
+        <input id="r-name" formControlName="name" autocomplete="name"
+          [attr.aria-invalid]="showError('name')" aria-describedby="re-name" />
+        @if (showError('name')) {
+          <span class="error" id="re-name">{{ errors['name'] }}</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="r-email">Correo</label>
+        <input id="r-email" type="email" formControlName="email" autocomplete="email"
+          [attr.aria-invalid]="showError('email')" aria-describedby="re-email" />
+        @if (showError('email')) {
+          <span class="error" id="re-email">{{ errors['email'] }}</span>
+        }
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="r-birthDate">Fecha de nacimiento</label>
+          <input id="r-birthDate" type="date" formControlName="birthDate" autocomplete="bday" [max]="maxDate"
+            [attr.aria-invalid]="showError('birthDate')" aria-describedby="re-birthDate" />
+          @if (showError('birthDate')) {
+            <span class="error" id="re-birthDate">{{ errors['birthDate'] }}</span>
+          }
+        </div>
+        <div class="field">
+          <label for="r-phone">Número de teléfono</label>
+          <input id="r-phone" type="tel" formControlName="phone" autocomplete="tel" placeholder="6123-4567"
+            [attr.aria-invalid]="showError('phone')" aria-describedby="re-phone" />
+          @if (showError('phone')) {
+            <span class="error" id="re-phone">{{ errors['phone'] }}</span>
+          }
+        </div>
+      </div>
+
+      @if (error()) {
+        <p class="form-status is-error" role="alert">{{ error() }}</p>
+      }
+
+      <button type="submit" class="btn btn-primary" [disabled]="sending()">
+        {{ sending() ? 'Creando tu cuenta…' : 'Crear mi cuenta' }}
+      </button>
+    </form>
+  }
+</section>

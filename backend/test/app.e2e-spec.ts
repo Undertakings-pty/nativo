@@ -51,6 +51,20 @@ describe('Nativo API (e2e)', () => {
     expect(res.body.message.join(' ')).toContain('unitPrice');
   });
 
+  it('registers a customer once per email', async () => {
+    const email = `cliente-${Date.now()}@example.com`;
+    const body = { name: 'Cliente Prueba', email, birthDate: '1992-05-14', phone: '6123-4567' };
+    const res = await request(app.getHttpServer()).post('/api/customers').send(body).expect(201);
+    expect(res.body).toMatchObject({ name: 'Cliente Prueba', email });
+    await request(app.getHttpServer()).post('/api/customers').send(body).expect(409);
+  });
+
+  it('rejects an impossible birth date', () =>
+    request(app.getHttpServer())
+      .post('/api/customers')
+      .send({ name: 'X', email: 'x@example.com', birthDate: '1990-02-30', phone: '6123-4567' })
+      .expect(400));
+
   it('refuses an order that exceeds stock', () =>
     request(app.getHttpServer())
       .post('/api/orders')

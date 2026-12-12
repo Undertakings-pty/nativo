@@ -74,7 +74,8 @@ encima de cada título; sin palabras resaltadas en otro color dentro de un titul
   desplazamiento 2px. Error: texto `--alerta` debajo del campo, explica cómo corregir.
 - **Carrito**: panel lateral derecho (drawer) de 420px; en móvil ocupa toda la pantalla.
 - **Cabecera**: logo, navegación y, a la derecha, el botón Carrito (icono de carrito + contador ámbar,
-  contorno) seguido de **Acceder** (botón principal). En < 640px el carrito muestra solo el icono y el
+  contorno) seguido de **Regístrate** (botón principal), que muestra el nombre del cliente con un icono de
+  usuario cuando ya se registró (en < 400px solo el nombre, recortado a 7 caracteres). En < 640px el carrito muestra solo el icono y el
   menú pasa a icono de hamburguesa.
 - **Insignias**: "Ahorra $8" en ámbar sobre pino; "Agotado" en alerta.
 
@@ -89,7 +90,7 @@ encima de cada título; sin palabras resaltadas en otro color dentro de un titul
 
 ```
 ┌──────────────────────────────────────────────┐
-│ NATIVO   Productos Nosotros  [🛒 2] [Acceder]│
+│ NATIVO  Productos Nosotros [🛒 2] [Regístrate]│
 ├──────────────────────────────────────────────┤
 │ █████████████████ PINO █████████████████████ │
 │ Cuidado sin            ▯  ▮   ▭              │

@@ -18,7 +18,7 @@ Tienda en línea de cuidado personal masculino para Panamá (precios en dólares
 | `/nosotros` | Historia y forma de trabajo |
 | `/contacto` | Formulario que guarda el mensaje en SQL Server |
 | `/checkout` | Datos de envío y confirmación del pedido |
-| `/acceder` | Inicio de sesión (solo interfaz por ahora: valida el formulario y avisa que las cuentas llegarán pronto) |
+| `/registro` | Registro de clientes (nombre, correo, fecha de nacimiento, teléfono). Después, la cabecera muestra el nombre del cliente |
 
 El carrito vive en el navegador (`localStorage`). Al confirmar, el backend vuelve a calcular precios y envío
 desde la base de datos y descuenta stock dentro de una transacción.
@@ -72,6 +72,7 @@ Con un SQL Server propio, ejecuta `database/01-schema.sql` y `database/02-seed.s
 | POST | `/api/contact` | Guarda un mensaje de contacto |
 | POST | `/api/orders` | Crea un pedido (`409` si no hay stock) |
 | GET | `/api/orders/:code` | Consulta un pedido |
+| POST | `/api/customers` | Registra un cliente (`409` si el correo ya existe) |
 
 ## Demo en GitHub Pages
 
@@ -95,7 +96,8 @@ Las e2e necesitan la base de datos de `docker compose` en marcha.
 
 ## Pendiente
 
-- Cuentas de cliente: la pantalla de acceso existe, pero no hay autenticación en el backend.
+- Inicio de sesión: el registro guarda al cliente en SQL Server, pero no hay contraseña; la cuenta se recuerda solo en el navegador donde se registró.
+- Envío de los correos de lanzamientos, ofertas y tips a los clientes registrados.
 - Pasarela de pago (hoy el pedido queda en estado `pending` y se coordina el pago por correo).
 - Envío de correos de confirmación.
 - Panel de administración de productos y pedidos.
