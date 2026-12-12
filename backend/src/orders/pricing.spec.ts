@@ -2,10 +2,10 @@ import { computeTotals, FREE_SHIPPING_FROM, SHIPPING_FLAT_RATE } from './pricing
 
 describe('computeTotals', () => {
   it('charges flat shipping below the free-shipping threshold', () => {
-    expect(computeTotals([{ unitPrice: 249, quantity: 2 }])).toEqual({
-      subtotal: 498,
+    expect(computeTotals([{ unitPrice: 14.9, quantity: 2 }])).toEqual({
+      subtotal: 29.8,
       shipping: SHIPPING_FLAT_RATE,
-      total: 498 + SHIPPING_FLAT_RATE,
+      total: 29.8 + SHIPPING_FLAT_RATE,
     });
   });
 

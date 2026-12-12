@@ -26,7 +26,7 @@ export class Contact {
     'Pregunta sobre un producto',
     'Estado de mi pedido',
     'Devoluciones',
-    'Ventas al mayoreo',
+    'Ventas al por mayor',
     'Otro',
   ];
 

@@ -1,6 +1,6 @@
 import { registerLocaleData } from '@angular/common';
 import { provideHttpClient, withFetch } from '@angular/common/http';
-import localeEsMx from '@angular/common/locales/es-MX';
+import localeEsPa from '@angular/common/locales/es-PA';
 import {
   ApplicationConfig,
   DEFAULT_CURRENCY_CODE,
@@ -10,7 +10,7 @@ import {
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
 
-registerLocaleData(localeEsMx);
+registerLocaleData(localeEsPa);
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -21,7 +21,7 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' }),
     ),
     provideHttpClient(withFetch()),
-    { provide: LOCALE_ID, useValue: 'es-MX' },
-    { provide: DEFAULT_CURRENCY_CODE, useValue: 'MXN' },
+    { provide: LOCALE_ID, useValue: 'es-PA' },
+    { provide: DEFAULT_CURRENCY_CODE, useValue: 'USD' },
   ],
 };

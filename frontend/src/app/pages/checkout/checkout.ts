@@ -23,7 +23,7 @@ export class Checkout {
   protected readonly form = inject(NonNullableFormBuilder).group({
     customerName: ['', [Validators.required, Validators.maxLength(120)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(200)]],
-    phone: ['', [Validators.required, Validators.pattern(/^[0-9 +()-]{8,20}$/)]],
+    phone: ['', [Validators.required, Validators.pattern(/^[0-9 +()-]{7,20}$/)]],
     address: ['', [Validators.required, Validators.maxLength(300)]],
     city: ['', [Validators.required, Validators.maxLength(120)]],
   });
@@ -36,9 +36,9 @@ export class Checkout {
   protected readonly errors: Record<string, string> = {
     customerName: 'Escribe el nombre de quien recibe.',
     email: 'Escribe un correo válido para enviarte la confirmación.',
-    phone: 'Escribe un teléfono de 10 dígitos.',
-    address: 'Escribe calle, número y colonia.',
-    city: 'Escribe la ciudad y el estado.',
+    phone: 'Escribe un teléfono de 7 u 8 dígitos, por ejemplo 6123-4567.',
+    address: 'Escribe calle, casa o edificio y corregimiento.',
+    city: 'Escribe la ciudad y la provincia.',
   };
 
   protected showError(name: keyof typeof this.form.controls): boolean {

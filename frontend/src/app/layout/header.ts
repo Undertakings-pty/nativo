@@ -19,7 +19,14 @@ import { CartService } from '../core/cart.service';
           aria-controls="main-nav"
           (click)="menuOpen.set(!menuOpen())"
         >
-          {{ menuOpen() ? 'Cerrar' : 'Menú' }}
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            @if (menuOpen()) {
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            } @else {
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            }
+          </svg>
+          <span class="menu-label">{{ menuOpen() ? 'Cerrar' : 'Menú' }}</span>
         </button>
 
         <nav id="main-nav" class="nav" [class.open]="menuOpen()" aria-label="Principal">
@@ -30,12 +37,20 @@ import { CartService } from '../core/cart.service';
         </nav>
 
         <button type="button" class="cart" (click)="cart.open()">
-          Carrito
+          <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M2.5 3.5h2.6l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2l1.6-6.8H6.3"
+              fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="9.6" cy="20" r="1.5" fill="currentColor" />
+            <circle cx="17.4" cy="20" r="1.5" fill="currentColor" />
+          </svg>
+          <span class="cart-label">Carrito</span>
           <span class="count" [class.bump]="bumping()" aria-live="polite">
             <span class="visually-hidden">, </span>{{ cart.count() }}
             <span class="visually-hidden"> productos</span>
           </span>
         </button>
+
+        <a routerLink="/acceder" class="login" routerLinkActive="active">Acceder</a>
       </div>
     </header>
   `,
@@ -96,6 +111,39 @@ import { CartService } from '../core/cart.service';
       font: 600 1rem var(--font-sans);
       cursor: pointer;
     }
+    .cart {
+      margin-left: auto;
+    }
+    .cart + .login {
+      margin-left: -1.25rem;
+    }
+    .menu-icon {
+      width: 22px;
+      height: 22px;
+    }
+    .cart-icon {
+      width: 22px;
+      height: 22px;
+      margin-right: -0.2rem;
+    }
+    .login {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 1.2rem;
+      border: 1.5px solid var(--pino);
+      border-radius: 999px;
+      background: var(--pino);
+      color: var(--espuma);
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover,
+      &.active {
+        border-color: var(--pino-hondo);
+        background: var(--pino-hondo);
+      }
+    }
     .count {
       display: inline-grid;
       place-items: center;
@@ -118,6 +166,7 @@ import { CartService } from '../core/cart.service';
     .menu-toggle {
       display: none;
       padding-right: 1rem;
+      padding-left: 0.8rem;
     }
     @media (max-width: 959px) {
       .inner {
@@ -126,6 +175,12 @@ import { CartService } from '../core/cart.service';
       }
       .logo {
         margin-right: auto;
+      }
+      .cart {
+        margin-left: 0;
+      }
+      .cart + .login {
+        margin-left: 0;
       }
       .menu-toggle {
         display: inline-flex;
@@ -143,6 +198,51 @@ import { CartService } from '../core/cart.service';
         a {
           padding: 0.8rem 1rem;
         }
+      }
+    }
+    @media (max-width: 639px) {
+      .inner {
+        gap: 0.5rem;
+      }
+      .logo {
+        font-size: 1.6rem;
+      }
+      .menu-toggle {
+        width: 44px;
+        padding: 0;
+        justify-content: center;
+      }
+      .menu-label,
+      .cart-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      .cart {
+        padding-left: 0.7rem;
+      }
+      .login {
+        padding: 0 0.9rem;
+      }
+    }
+    @media (max-width: 399px) {
+      .inner {
+        gap: 0.35rem;
+      }
+      .logo {
+        font-size: 1.4rem;
+        letter-spacing: 0.04em;
+      }
+      .cart {
+        gap: 0.4rem;
+        padding: 0.3rem 0.35rem 0.3rem 0.6rem;
+      }
+      .login {
+        padding: 0 0.8rem;
+        font-size: 0.95rem;
       }
     }
   `,

@@ -1,6 +1,6 @@
 # Nativo
 
-Tienda en línea de cuidado personal masculino.
+Tienda en línea de cuidado personal masculino para Panamá (precios en dólares, `es-PA`).
 
 - **frontend/** — Angular 22 (componentes standalone, signals, carga diferida por página)
 - **backend/** — NestJS 12 + TypeORM, API REST en `/api`
@@ -18,6 +18,7 @@ Tienda en línea de cuidado personal masculino.
 | `/nosotros` | Historia y forma de trabajo |
 | `/contacto` | Formulario que guarda el mensaje en SQL Server |
 | `/checkout` | Datos de envío y confirmación del pedido |
+| `/acceder` | Inicio de sesión (solo interfaz por ahora: valida el formulario y avisa que las cuentas llegarán pronto) |
 
 El carrito vive en el navegador (`localStorage`). Al confirmar, el backend vuelve a calcular precios y envío
 desde la base de datos y descuenta stock dentro de una transacción.
@@ -26,11 +27,13 @@ desde la base de datos y descuenta stock dentro de una transacción.
 
 | Producto | Categoría | Precio |
 | --- | --- | --- |
-| Shampoo Raíz Fuerte (anticaída) | Cabello | $389 |
-| Shampoo Diario | Cabello | $249 |
-| Cera Mate | Cabello | $229 |
-| Kit para Barba | Barba | $749 |
-| Kit de Aseo Personal | Kits | $899 |
+| Shampoo Raíz Fuerte (anticaída) | Cabello | $24.90 |
+| Shampoo Diario | Cabello | $14.90 |
+| Cera Mate | Cabello | $12.90 |
+| Kit para Barba | Barba | $39.90 (antes $47.90) |
+| Kit de Aseo Personal | Kits | $49.90 (antes $59.90) |
+
+Envío: $5 a todo Panamá, gratis desde $50 (`backend/src/orders/pricing.ts` y `frontend/src/app/core/models.ts`).
 
 Se editan en `backend/src/database/seed-data.ts`; `npm run db:seed-sql` (en `backend/`) regenera
 `database/02-seed.sql` y el catálogo de la demo (`frontend/public/demo/`).
@@ -92,6 +95,7 @@ Las e2e necesitan la base de datos de `docker compose` en marcha.
 
 ## Pendiente
 
+- Cuentas de cliente: la pantalla de acceso existe, pero no hay autenticación en el backend.
 - Pasarela de pago (hoy el pedido queda en estado `pending` y se coordina el pago por correo).
 - Envío de correos de confirmación.
 - Panel de administración de productos y pedidos.

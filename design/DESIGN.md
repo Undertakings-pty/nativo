@@ -73,7 +73,10 @@ encima de cada título; sin palabras resaltadas en otro color dentro de un titul
 - **Campos de formulario**: fondo `--azulejo`, sin borde, radio 12px, foco con anillo 2px `--pino` +
   desplazamiento 2px. Error: texto `--alerta` debajo del campo, explica cómo corregir.
 - **Carrito**: panel lateral derecho (drawer) de 420px; en móvil ocupa toda la pantalla.
-- **Insignias**: "Ahorra $141" en ámbar sobre pino; "Agotado" en alerta.
+- **Cabecera**: logo, navegación y, a la derecha, el botón Carrito (icono de carrito + contador ámbar,
+  contorno) seguido de **Acceder** (botón principal). En < 640px el carrito muestra solo el icono y el
+  menú pasa a icono de hamburguesa.
+- **Insignias**: "Ahorra $8" en ámbar sobre pino; "Agotado" en alerta.
 
 ## 5. Layout Principles
 
@@ -86,7 +89,7 @@ encima de cada título; sin palabras resaltadas en otro color dentro de un titul
 
 ```
 ┌──────────────────────────────────────────────┐
-│ NATIVO     Productos Nosotros Contacto  (2)  │
+│ NATIVO   Productos Nosotros  [🛒 2] [Acceder]│
 ├──────────────────────────────────────────────┤
 │ █████████████████ PINO █████████████████████ │
 │ Cuidado sin            ▯  ▮   ▭              │
