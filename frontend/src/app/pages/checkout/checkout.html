@@ -1,0 +1,119 @@
+@if (order(); as o) {
+  <section class="container done" role="status">
+    <h1>Pedido recibido</h1>
+    <p class="lede">
+      @if (o.status === 'demo') {
+        Gracias, {{ o.customerName }}. Esta es una demostración: el pedido <strong>{{ o.code }}</strong> no se
+        registró ni se cobrará.
+      } @else {
+        Gracias, {{ o.customerName }}. Tu número de pedido es <strong>{{ o.code }}</strong>. Te escribiremos
+        al correo que dejaste para coordinar el pago y el envío.
+      }
+    </p>
+    <ul class="summary-lines">
+      @for (item of o.items; track item.productId) {
+        <li>
+          <span>{{ item.quantity }} × {{ item.productName }}</span>
+          <span>{{ item.unitPrice * item.quantity | money }}</span>
+        </li>
+      }
+      <li><span>Envío</span><span>{{ o.shipping === 0 ? 'Gratis' : (o.shipping | money) }}</span></li>
+      <li class="total"><span>Total</span><span>{{ o.total | money }}</span></li>
+    </ul>
+    <a routerLink="/productos" class="btn btn-primary">Seguir comprando</a>
+  </section>
+} @else if (cart.lines().length === 0) {
+  <section class="container done">
+    <h1>Tu carrito está vacío</h1>
+    <p class="lede">Agrega algún producto para finalizar tu compra.</p>
+    <a routerLink="/productos" class="btn btn-primary">Ver productos</a>
+  </section>
+} @else {
+  <section class="container page">
+    <div>
+      <h1>Finalizar compra</h1>
+      <form [formGroup]="form" (ngSubmit)="placeOrder()" novalidate>
+        <fieldset>
+          <legend>Contacto</legend>
+          <div class="field">
+            <label for="o-customerName">Nombre completo</label>
+            <input id="o-customerName" formControlName="customerName" autocomplete="name"
+              [attr.aria-invalid]="showError('customerName')" aria-describedby="oe-customerName" />
+            @if (showError('customerName')) {
+              <span class="error" id="oe-customerName">{{ errors['customerName'] }}</span>
+            }
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="o-email">Correo</label>
+              <input id="o-email" type="email" formControlName="email" autocomplete="email"
+                [attr.aria-invalid]="showError('email')" aria-describedby="oe-email" />
+              @if (showError('email')) {
+                <span class="error" id="oe-email">{{ errors['email'] }}</span>
+              }
+            </div>
+            <div class="field">
+              <label for="o-phone">Teléfono</label>
+              <input id="o-phone" type="tel" formControlName="phone" autocomplete="tel"
+                [attr.aria-invalid]="showError('phone')" aria-describedby="oe-phone" />
+              @if (showError('phone')) {
+                <span class="error" id="oe-phone">{{ errors['phone'] }}</span>
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Envío</legend>
+          <div class="field">
+            <label for="o-address">Dirección</label>
+            <input id="o-address" formControlName="address" autocomplete="street-address"
+              [attr.aria-invalid]="showError('address')" aria-describedby="oe-address" />
+            @if (showError('address')) {
+              <span class="error" id="oe-address">{{ errors['address'] }}</span>
+            }
+          </div>
+          <div class="field">
+            <label for="o-city">Ciudad y estado</label>
+            <input id="o-city" formControlName="city" autocomplete="address-level2"
+              [attr.aria-invalid]="showError('city')" aria-describedby="oe-city" />
+            @if (showError('city')) {
+              <span class="error" id="oe-city">{{ errors['city'] }}</span>
+            }
+          </div>
+        </fieldset>
+
+        @if (error()) {
+          <p class="form-status is-error" role="alert">{{ error() }}</p>
+        }
+
+        <button type="submit" class="btn btn-primary" [disabled]="placing()">
+          {{ placing() ? 'Confirmando…' : 'Confirmar pedido, ' + (cart.total() | money) }}
+        </button>
+        <p class="small muted">Te contactaremos para coordinar el pago antes de enviar tu pedido.</p>
+      </form>
+    </div>
+
+    <aside class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">Tu pedido</h2>
+      <ul class="items">
+        @for (line of cart.lines(); track line.productId) {
+          <li>
+            <div class="thumb"><app-product-visual [visual]="line.visual" /></div>
+            <div>
+              <p class="name">{{ line.name }}</p>
+              <p class="small muted">{{ line.quantity }} × {{ line.price | money }}</p>
+            </div>
+            <strong>{{ line.price * line.quantity | money }}</strong>
+          </li>
+        }
+      </ul>
+      <ul class="summary-lines">
+        <li><span>Subtotal</span><span>{{ cart.subtotal() | money }}</span></li>
+        <li><span>Envío</span><span>{{ cart.shipping() === 0 ? 'Gratis' : (cart.shipping() | money) }}</span></li>
+        <li class="total"><span>Total</span><span>{{ cart.total() | money }}</span></li>
+      </ul>
+      <button type="button" class="edit" (click)="cart.open()">Editar carrito</button>
+    </aside>
+  </section>
+}

@@ -1,0 +1,120 @@
+@if (product.value(); as p) {
+  <section class="container detail">
+    <nav class="crumbs small" aria-label="Ruta">
+      <a routerLink="/productos">Productos</a>
+      <span aria-hidden="true">/</span>
+      <a [routerLink]="['/productos']" [queryParams]="{ categoria: p.category.slug }">{{ p.category.name }}</a>
+    </nav>
+
+    <div class="layout">
+      <div class="visual">
+        <app-product-visual [visual]="p.visual" [name]="p.name" />
+      </div>
+
+      <div class="info">
+        <h1>{{ p.name }}</h1>
+        <p class="tagline">{{ p.tagline }}</p>
+
+        <p class="price">
+          {{ p.price | money }}
+          @if (p.compareAtPrice && p.compareAtPrice > p.price) {
+            <s>{{ p.compareAtPrice | money }}</s>
+            <span class="save">Ahorras {{ p.compareAtPrice - p.price | money }}</span>
+          }
+        </p>
+        <p class="meta small">{{ p.sizeLabel }}. SKU {{ p.sku }}.</p>
+
+        <ul class="highlights">
+          @for (h of p.highlights; track h) {
+            <li>{{ h }}</li>
+          }
+        </ul>
+
+        @if (p.stock > 0) {
+          <div class="buy">
+            <div class="qty" role="group" aria-label="Cantidad">
+              <button type="button" (click)="changeQty(-1)" [disabled]="quantity() <= 1" aria-label="Quitar uno">−</button>
+              <output aria-live="polite">{{ quantity() }}</output>
+              <button type="button" (click)="changeQty(1)" [disabled]="quantity() >= maxQty()" aria-label="Agregar uno">+</button>
+            </div>
+            <button type="button" class="btn btn-primary add" (click)="addToCart(p)">Agregar al carrito</button>
+          </div>
+          @if (added()) {
+            <p class="added" role="status">
+              Agregado al carrito.
+              <button type="button" class="link" (click)="openCart()">Ver carrito</button>
+            </p>
+          }
+          @if (p.stock <= 10) {
+            <p class="low small">Quedan {{ p.stock }} piezas.</p>
+          }
+        } @else {
+          <p class="sold-out">Agotado por ahora. Escríbenos y te avisamos cuando vuelva.</p>
+        }
+
+        <div class="tabs">
+          <div role="tablist" aria-label="Información del producto">
+            @for (t of tabs; track t.id; let i = $index) {
+              <button
+                type="button"
+                role="tab"
+                [id]="'tab-' + t.id"
+                [attr.aria-selected]="tab() === t.id"
+                [attr.aria-controls]="'panel-' + t.id"
+                [attr.tabindex]="tab() === t.id ? 0 : -1"
+                (click)="tab.set(t.id)"
+                (keydown)="onTabKey($event, i)"
+              >
+                {{ t.label }}
+              </button>
+            }
+          </div>
+          <div role="tabpanel" [id]="'panel-' + tab()" [attr.aria-labelledby]="'tab-' + tab()" tabindex="0">
+            @switch (tab()) {
+              @case ('descripcion') { <p>{{ p.description }}</p> }
+              @case ('ingredientes') { <p>{{ p.ingredients }}</p> }
+              @case ('uso') { <p>{{ p.howToUse }}</p> }
+            }
+          </div>
+        </div>
+
+        @if (p.slug === 'shampoo-raiz-fuerte') {
+          <p class="small disclaimer">
+            Raíz Fuerte es un cosmético, no un medicamento. Si la caída es repentina o en zonas, consulta a un
+            dermatólogo.
+          </p>
+        }
+      </div>
+    </div>
+  </section>
+
+  @if (related().length) {
+    <section class="container related" aria-labelledby="related-title">
+      <h2 id="related-title">También te puede servir</h2>
+      <div class="grid">
+        @for (r of related(); track r.id) {
+          <app-product-card [product]="r" />
+        }
+      </div>
+    </section>
+  }
+} @else if (notFound()) {
+  <section class="container state">
+    <h1>Ese producto no existe</h1>
+    <p class="lede">Puede que lo hayamos retirado o que el enlace esté mal escrito.</p>
+    <a routerLink="/productos" class="btn btn-primary">Ver todos los productos</a>
+  </section>
+} @else if (product.error()) {
+  <section class="container state">
+    <h1>No pudimos cargar el producto</h1>
+    <p class="lede">Revisa tu conexión y vuelve a intentarlo.</p>
+    <button type="button" class="btn btn-primary" (click)="product.reload()">Reintentar</button>
+  </section>
+} @else {
+  <section class="container detail" aria-busy="true">
+    <div class="layout">
+      <div class="visual skeleton"></div>
+      <div></div>
+    </div>
+  </section>
+}

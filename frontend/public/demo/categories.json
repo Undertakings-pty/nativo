@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "slug": "cabello",
+    "name": "Cabello",
+    "description": "Limpieza, tratamiento y peinado para todo tipo de cabello.",
+    "sortOrder": 1
+  },
+  {
+    "id": 2,
+    "slug": "barba",
+    "name": "Barba",
+    "description": "Cuidado diario para barbas cortas y largas.",
+    "sortOrder": 2
+  },
+  {
+    "id": 3,
+    "slug": "kits",
+    "name": "Kits",
+    "description": "Rutinas completas en una sola caja.",
+    "sortOrder": 3
+  }
+]

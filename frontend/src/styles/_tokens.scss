@@ -1,0 +1,21 @@
+// Tokens de design/DESIGN.md. Cambia los dos lugares a la vez.
+:root {
+  --pino: #24453b;
+  --pino-hondo: #17302a;
+  --espuma: #f2f4f1;
+  --azulejo: #e1e7e2;
+  --pizarra: #26302d;
+  --musgo: #5e6e67;
+  --ambar: #e3a23b;
+  --alerta: #b3412e;
+
+  --font-display: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section: clamp(4rem, 9vw, 7.5rem);
+  --radius-tile: 20px;
+  --radius-field: 12px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
